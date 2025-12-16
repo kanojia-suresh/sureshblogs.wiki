@@ -1,4 +1,21 @@
-Awesome — below are **two ready-to-use patterns** for **Logic Apps Standard**:
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Here’s a practical <strong>Logic Apps</strong> comparison: <strong>Dataverse Connector vs HTTP (Dataverse Web API)</strong>.</p><h2>Dataverse Connector (built-in connector)</h2><p><strong>Pros</strong></p><ul><li><p><strong>Fast to build</strong>: low-code actions (Create/Update/List rows, etc.), easy mappings.</p></li><li><p><strong>Built-in pagination &amp; schema awareness</strong>: handles Dataverse types (choices/lookups) more naturally.</p></li><li><p><strong>Less auth plumbing</strong>: connection-based auth is straightforward.</p></li><li><p>Good for <strong>simple CRUD</strong> and <strong>quick workflows</strong>.</p></li></ul><p><strong>Cons</strong></p><ul><li><p><strong>Less control</strong>: you don’t fully control headers, OData query shape, batching, and advanced options.</p></li><li><p><strong>Harder to tune performance</strong> for high-volume (you can hit throttling and spend more executions/actions).</p></li><li><p><strong>Connector quirks/limits</strong> show up at scale (timeouts, delegation-like limitations, large payload handling).</p></li><li><p>In <strong>Logic Apps Consumption</strong>, it can be <strong>more expensive</strong> because it’s a <strong>premium connector billed per action</strong>.</p></li></ul><h2>HTTP + Dataverse Web API (direct REST calls)</h2><p><strong>Pros</strong></p><ul><li><p><strong>Lowest cost path</strong> (especially vs Consumption premium actions).</p></li><li><p><strong>Best control &amp; performance</strong>:</p><ul><li><p>Full OData: <code inline="">$select</code>, <code inline="">$filter</code>, <code inline="">$expand</code>, <code inline="">$top</code></p></li><li><p>Use <strong>batch requests</strong> (<code inline="">$batch</code>) to reduce round-trips</p></li><li><p>Tune headers, timeouts, retry strategy</p></li></ul></li><li><p><strong>Best for enterprise integration</strong>: consistent API contract, CI/CD friendly, easier to standardize across many workflows.</p></li><li><p>Works great with <strong>APIM in front</strong> (throttling, quotas, versioning, auth policies).</p></li></ul><p><strong>Cons</strong></p><ul><li><p><strong>More setup</strong>: you must handle OAuth tokens (or managed identity pattern), headers, and error handling.</p></li><li><p>You must build your own:</p><ul><li><p>retries/backoff for <code inline="">429</code> throttling</p></li><li><p>idempotency patterns</p></li><li><p>paging (<code inline="">@odata.nextLink</code>)</p></li></ul></li><li><p>Slightly more “engineering” than low-code.</p></li></ul><h2>Which one should you use in Logic Apps?</h2><h3>Use <strong>Dataverse Connector</strong> when:</h3><ul><li><p>Low/medium volume</p></li><li><p>Simple CRUD</p></li><li><p>You want speed of delivery more than fine-grained control</p></li><li><p>You’re on <strong>Logic Apps Standard</strong> and connector convenience outweighs control needs</p></li></ul><h3>Use <strong>HTTP Web API</strong> when:</h3><ul><li><p>High volume / many consumers</p></li><li><p>You want <strong>best performance and cost</strong></p></li><li><p>You need batching, strict control over queries/payloads</p></li><li><p>You’re putting <strong>APIM</strong> in front (common enterprise best practice)</p></li></ul><h2>Quick decision table</h2>
+Need | Best choice
+-- | --
+Fast build, low-code | Dataverse connector
+Cheapest at scale | HTTP Web API
+Batch operations | HTTP Web API
+Simple CRUD only | Connector
+Many consumers + governance | HTTP Web API (often via APIM)
+Fine-grained retries/throttling control | HTTP Web API
+
+<p>If you want, I can paste a <strong>ready-to-use Logic Apps Standard pattern</strong> for calling Dataverse Web API (token + GET/POST + paging + 429 retry), and an equivalent connector-based flow so you can compare side-by-side.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
+below are **two ready-to-use patterns** for **Logic Apps Standard**:
 
 1. **HTTP → Dataverse Web API** (token + GET/POST/PATCH + paging + 429 handling)
 2. **Dataverse Connector** equivalent (List rows + Create/Update)
